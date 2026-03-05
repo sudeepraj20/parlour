@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Deepika Bridal studio – Services & Booking</title>
+    <meta name="description"
+        content="Explore our luxurious beauty services, filter by price, and book your appointment instantly via WhatsApp.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==== Global Design System ==== */
+        :root {
+            --font-primary: 'Inter', sans-serif;
+            --color-bg-pink: #ffe6ea;
+            --color-bg-blue: #e0f2fe;
+            --color-card: rgba(255, 255, 255, 0.45);
+            --color-primary: #ec4899;
+            --color-primary-light: #f472b6;
+            --color-text: #1e293b;
+            --color-muted: #64748b;
+        }
+
+        /* Reset & base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100vh;
+            font-family: var(--font-primary);
+            background: linear-gradient(135deg, var(--color-bg-pink), var(--color-bg-blue));
+            background-attachment: fixed;
+            color: var(--color-text);
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Glass‑morphism helper */
+        .glass {
+            background: var(--color-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Layout */
+        .header,
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        /* Hero and Image Gallery */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            color: var(--color-primary);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: var(--color-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-item {
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Facilities List */
+        .facilities-list {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .facilities-list h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .facilities-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .facilities-list li {
+            font-size: 1rem;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+        }
+
+        .facilities-list li strong {
+            margin: 0 5px;
+            color: #334155;
+        }
+
+        /* Forms */
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filters input {
+            flex: 2;
+        }
+
+        .filters select {
+            flex: 1;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--color-text);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--color-primary-light);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+        }
+
+        button {
+            background: var(--color-primary);
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(236, 72, 153, 0.2);
+        }
+
+        button:hover {
+            background: var(--color-primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Service Card Tweaks */
+        .service-card {
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width:768px) {
+            .filters {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .gallery-item {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width:600px) {
+
+            .header,
+            .footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="glass header">
+        <h1>✨ Deepika Bridal studio </h1>
+        <nav>
+            <!-- Navigation simplified -->
+            <a href="#services">Services</a>
+            <a href="#booking">Book Now</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero / Intro Section with Images -->
+        <section class="hero glass">
+            <h2>Welcome to Deepika Bridal studio 🌸</h2>
+            <p>Experience luxury, relaxation, and top-tier beauty treatments in our serene environment. Our parlour is
+                equipped with state-of-the-art facilities to make you look and feel your absolute best.</p>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="public/assets/images/bridal_hero_luxury.png" alt="Luxurious Interior" loading="lazy">
+                    <span>Cozy & Relaxing Interior</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="public/assets/images/bridal_gallery_1.png" alt="Nail Art Station" loading="lazy">
+                    <span>Premium Nail Stations</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Facial Room" loading="lazy">
+                    <span>Advanced Facial Rooms</span>
+                </div>
+            </div>
+
+            <div class="facilities-list">
+                <h3>Our Facilities Include:</h3>
+                <ul>
+                    <li>💇‍♀️ <strong>Modern Hair Styling Stations</strong> equipped with premium tools</li>
+                    <li>💅 <strong>Hygienic Nail Bar</strong> for manicures and pedicures</li>
+                    <li>🧴 <strong>Organic Products Market</strong> to buy what we use</li>
+                    <li>☕ <strong>Refreshment Lounge</strong> offering the low cost to high cost bridel makeup</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="filter-section glass" style="margin-top: 2rem; scroll-margin-top: 100px;">
+            <h2>Our Services & Pricing</h2>
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Search services..." />
+                <select id="category-select">
+                    <option value="">All Categories</option>
+                    <option value="Hair">Hair</option>
+                    <option value="Skin">Skin</option>
+                    <option value="Nails">Nails</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="price-list" class="grid" style="margin-top: 1.5rem;"></section>
+
+        <!-- Booking Section -->
+        <section id="booking" class="booking-section glass" style="margin-top: 2rem; scroll-margin-top: 100px;">
+            <h2>Book an Appointment</h2>
+            <p style="text-align: center; margin-bottom: 1rem; color: var(--color-muted);">Fill out your details below
+                and we will confirm your booking via WhatsApp.</p>
+
+            <form id="booking-form">
+                <input type="text" name="name" placeholder="Your Full Name" required />
+                <input type="tel" name="phone" placeholder="Phone Number (WhatsApp)" required />
+                <select name="service" id="service-select" required></select>
+                <div style="display: flex; gap: 10px;">
+                    <input type="date" name="date" required style="flex: 1;" />
+                    <input type="time" name="time" required style="flex: 1;" />
+                </div>
+                <button type="submit" style="font-size: 1.1rem; padding: 1rem; margin-top: 1rem;">Confirm Booking via
+                    WhatsApp</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="glass footer">
+        <p>© 2026 Deepika Beauty Parlour – All rights reserved.</p>
+        <p>Contact: +91 6384775117</p>
+    </footer>
+
+    <script>
+        /* -------------------------------------------------
+           Core JavaScript for Beauty Parlour site
+           - Price list rendering & filtering
+           - Booking form handling (WhatsApp ONLY)
+        ---------------------------------------------------*/
+
+        // ---------- Data: Services (price list) ----------
+        const services = [
+            { id: 1, name: "Hair Cut", category: "Hair", price: 500 },
+            { id: 2, name: "Hair Coloring", category: "Hair", price: 1000 },
+            { id: 3, name: "Deep Tissue Massage", category: "Body", price: 1500 },
+            { id: 4, name: "Facial", category: "Skin", price: 1200 },
+            { id: 5, name: "Threading", category: "eye brows", price: 50 },
+            { id: 6, name: "Head message", category: "head", price: 700 },
+            { id: 7, name: "Hydra facial", category: "Skin", price: 2000 },
+            { id: 8, name: "Bridal Makeup", category: "Makeup", price: 10000 }
+        ];
+
+        // ---------- Rendering price list ----------
+        function renderPriceList(filterText = "", filterCat = "") {
+            const container = document.getElementById('price-list');
+            if (!container) return;
+            container.innerHTML = "";
+
+            const filtered = services.filter(s => {
+                const matchesText = s.name.toLowerCase().includes(filterText.toLowerCase());
+                const matchesCat = filterCat ? s.category === filterCat : true;
+                return matchesText && matchesCat;
+            });
+
+            filtered.forEach(s => {
+                const card = document.createElement('div');
+                card.className = "glass service-card";
+                card.innerHTML = `
+              <h3>${s.name}</h3>
+              <p style="color: var(--color-muted); font-size: 0.9rem;">Category: ${s.category}</p>
+              <p style="font-weight: bold; margin-top: 5px; color: var(--color-primary);">Price: ₹${s.price}</p>
+              <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button data-id="${s.id}" class="select-service" style="flex: 1; padding: 0.5rem;">Book Slot</button>
+                <button data-id="${s.id}" class="quick-chat" style="flex: 1; padding: 0.5rem; background: #25D366; color: white; border: none;">Quick Chat</button>
+              </div>
+            `;
+                container.appendChild(card);
+            });
+        }
+
+        // Populate service dropdown in booking form
+        function populateServiceDropdown() {
+            const select = document.getElementById('service-select');
+            if (!select) return;
+            select.innerHTML = ""; // Clear existing
+            services.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.name;
+                opt.textContent = `${s.name} – ₹${s.price}`;
+                select.appendChild(opt);
+            });
+        }
+
+        // ---------- Filtering UI ----------
+        function initFilters() {
+            const search = document.getElementById('search-input');
+            const cat = document.getElementById('category-select');
+            if (!search || !cat) return;
+
+            // Real-time filtering
+            search.addEventListener('input', () => renderPriceList(search.value, cat.value));
+            cat.addEventListener('change', () => renderPriceList(search.value, cat.value));
+        }
+
+        // ---------- Booking Form (Direct to WhatsApp) ----------
+        function initBookingForm() {
+            const form = document.getElementById('booking-form');
+            if (!form) return;
+
+            const PARLOUR_PHONE_NUMBER = "6384775117";
+
+            // Handle button clicks on service cards
+            document.addEventListener('click', e => {
+                // Option 1: Book Slot (Scroll to form)
+                if (e.target.classList.contains('select-service')) {
+                    const id = Number(e.target.dataset.id);
+                    const service = services.find(s => s.id === id);
+                    if (service) {
+                        const select = document.getElementById('service-select');
+                        select.value = service.name;
+                        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+
+                // Option 2: Quick Chat (Direct WhatsApp)
+                if (e.target.classList.contains('quick-chat')) {
+                    const id = Number(e.target.dataset.id);
+                    const service = services.find(s => s.id === id);
+                    if (service) {
+                        const message = `*Quick Inquiry*\n\nI want to know more about *${service.name}* (₹${service.price}).`;
+                        const waLink = `https://wa.me/${PARLOUR_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+                        window.open(waLink, '_blank');
+                    }
+                }
+            });
+
+            // Handle form submission
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const data = new FormData(form);
+                const name = data.get('name');
+                const phone = data.get('phone');
+                const service = data.get('service');
+                const date = data.get('date');
+                const time = data.get('time');
+
+                const friendlyDate = new Date(date).toLocaleDateString();
+
+                // Format the WhatsApp message (Simplified)
+                const message = `*✨ New Booking ✨*\n\n` +
+                    `*Name:* ${name}\n` +
+                    `*Service:* ${service}\n` +
+                    `*Schedule:* ${friendlyDate} at ${time}\n` +
+                    `*Contact:* ${phone}\n\n` +
+                    `_Please confirm my slot._`;
+
+                const waLink = `https://wa.me/${PARLOUR_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+                window.open(waLink, '_blank');
+                form.reset();
+            });
+        }
+
+        // ---------- Init everything on page load ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPriceList();
+            populateServiceDropdown();
+            initFilters();
+            initBookingForm();
+        });
+    </script>
+</body>
+
+</html>
