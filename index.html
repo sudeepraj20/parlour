@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Deepika Bridal studio – Services & Booking</title>
+    <meta name="description"
+        content="Explore our luxurious beauty services, filter by price, and book your appointment instantly via WhatsApp.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="glass header">
+        <h1>✨ Deepika Bridal studio </h1>
+        <nav>
+            <!-- Navigation simplified -->
+            <a href="#services">Services</a>
+            <a href="#booking">Book Now</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero / Intro Section with Images -->
+        <section class="hero glass">
+            <h2>Welcome to Deepika Bridal studio 🌸</h2>
+            <p>Experience luxury, relaxation, and top-tier beauty treatments in our serene environment. Our parlour is
+                equipped with state-of-the-art facilities to make you look and feel your absolute best.</p>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="assets/images/bridal_hero_luxury.png" alt="Luxurious Interior" loading="lazy">
+                    <span>Cozy & Relaxing Interior</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/bridal_gallery_1.png" alt="Nail Art Station" loading="lazy">
+                    <span>Premium Nail Stations</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Facial Room" loading="lazy">
+                    <span>Advanced Facial Rooms</span>
+                </div>
+            </div>
+
+            <div class="facilities-list">
+                <h3>Our Facilities Include:</h3>
+                <ul>
+                    <li>💇‍♀️ <strong>Modern Hair Styling Stations</strong> equipped with premium tools</li>
+                    <li>💅 <strong>Hygienic Nail Bar</strong> for manicures and pedicures</li>
+                    <li>🧴 <strong>Organic Products Market</strong> to buy what we use</li>
+                    <li>☕ <strong>Refreshment Lounge</strong> offering the low cost to high cost bridel makeup</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="filter-section glass" style="margin-top: 2rem; scroll-margin-top: 100px;">
+            <h2>Our Services & Pricing</h2>
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Search services..." />
+                <select id="category-select">
+                    <option value="">All Categories</option>
+                    <option value="Hair">Hair</option>
+                    <option value="Skin">Skin</option>
+                    <option value="Nails">Nails</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="price-list" class="grid" style="margin-top: 1.5rem;"></section>
+
+        <!-- Booking Section -->
+        <section id="booking" class="booking-section glass" style="margin-top: 2rem; scroll-margin-top: 100px;">
+            <h2>Book an Appointment</h2>
+            <p style="text-align: center; margin-bottom: 1rem; color: var(--color-muted);">Fill out your details below
+                and we will confirm your booking via WhatsApp.</p>
+
+            <form id="booking-form">
+                <input type="text" name="name" placeholder="Your Full Name" required />
+                <input type="tel" name="phone" placeholder="Phone Number (WhatsApp)" required />
+                <select name="service" id="service-select" required></select>
+                <div style="display: flex; gap: 10px;">
+                    <input type="date" name="date" required style="flex: 1;" />
+                    <input type="time" name="time" required style="flex: 1;" />
+                </div>
+                <button type="submit" style="font-size: 1.1rem; padding: 1rem; margin-top: 1rem;">Confirm Booking via
+                    WhatsApp</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="glass footer">
+        <p>© 2026 Deepika Beauty Parlour – All rights reserved.</p>
+        <p>Contact: +91 6384775117</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
